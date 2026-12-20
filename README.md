@@ -1,16 +1,14 @@
-# my_portfolio
+# Le Minh Chien: CV site
 
-A new Flutter project.
+Static CV and portfolio at https://cat1m.github.io, built with Astro 7. All content comes from one file, `src/data/resume.json` (JSON Resume schema). It feeds the home page, the printable `/cv`, `/cv.md`, `/resume.json` and `/llms.txt`.
 
-## Getting Started
+```bash
+npm install
+npm run dev      # http://localhost:4321
+npm test         # builds, then checks the generated HTML and endpoints
+npm run cv:pdf   # writes dist-pdf/Le_Minh_Chien_Flutter_CV.pdf
+```
 
-This project is a starting point for a Flutter application.
+Edit `src/data/resume.json` to change the CV. Projects with `"x-status": "planned"` stay hidden; `building` shows "In progress" without links; `shipped` shows in full. The build fails if a `[X]`-style placeholder is left in the data.
 
-A few resources to get you started if this is your first Flutter project:
-
-- [Lab: Write your first Flutter app](https://docs.flutter.dev/get-started/codelab)
-- [Cookbook: Useful Flutter samples](https://docs.flutter.dev/cookbook)
-
-For help getting started with Flutter development, view the
-[online documentation](https://docs.flutter.dev/), which offers tutorials,
-samples, guidance on mobile development, and a full API reference.
+The previous Flutter Web version is kept at the git tag `flutter-v1`.

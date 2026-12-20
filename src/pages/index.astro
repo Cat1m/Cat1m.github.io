@@ -1,0 +1,18 @@
+---
+import ResumeDocument from '../components/ResumeDocument.astro';
+import Base from '../layouts/Base.astro';
+import { SITE } from '../config/site';
+import { loadResume } from '../lib/resume/load';
+import { toJsonLd } from '../lib/resume/jsonld';
+
+const resume = loadResume();
+---
+
+<Base jsonLd={toJsonLd(resume, SITE.url)}>
+  <nav class="toolbar screen-only" aria-label="CV formats">
+    <a href="/cv">CV (print to PDF)</a>
+    <a href="/cv.md">Markdown</a>
+    <a href="/resume.json">JSON</a>
+  </nav>
+  <ResumeDocument resume={resume} variant="web" />
+</Base>

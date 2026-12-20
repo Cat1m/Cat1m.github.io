@@ -1,0 +1,14 @@
+---
+import ResumeDocument from '../components/ResumeDocument.astro';
+import Base from '../layouts/Base.astro';
+import { loadResume } from '../lib/resume/load';
+
+const resume = loadResume();
+---
+
+<Base title="Le Minh Chien | CV">
+  <p class="hint screen-only">
+    Print this page (Ctrl+P) and choose "Save as PDF" for a one-column CV. <a href="/">Back to the site</a>
+  </p>
+  <ResumeDocument resume={resume} variant="print" />
+</Base>

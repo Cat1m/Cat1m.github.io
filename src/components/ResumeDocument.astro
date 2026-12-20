@@ -1,0 +1,222 @@
+---
+import { displayUrl, formatRange, hostOf } from '../lib/resume/format';
+import type { PublicResume } from '../lib/resume/load';
+import { inGroup, type VisibleProject } from '../lib/resume/projects';
+import Entry from './Entry.astro';
+
+interface Props {
+  resume: PublicResume;
+  variant: 'web' | 'print';
+}
+
+const { resume, variant } = Astro.props;
+const { basics } = resume;
+
+const place = [basics.location?.city, basics.location?.countryCode === 'VN' ? 'Vietnam' : basics.location?.countryCode]
+  .filter(Boolean)
+  .join(', ');
+const identity = [basics.label, place].filter(Boolean);
+const reach = [basics.email, basics.phone].filter(Boolean);
+const links = (basics.profiles ?? []).map((p) => ({ text: displayUrl(p.url), href: p.url }));
+const availability = basics['x-availability']?.split('|').map((s) => s.trim()).filter(Boolean) ?? [];
+
+const portfolio = inGroup(resume.projects, 'portfolio');
+const openSource = inGroup(resume.projects, 'open-source');
+const writing = resume.publications ?? [];
+const skills = (resume.skills ?? []).filter((s) => s.keywords?.length);
+const certificates = (resume.certificates ?? []).map(
+  (c) => `${c.issuer ? `${c.issuer}: ` : ''}${c.name}${c.date ? `, ${formatRange(undefined, c.date)}` : ''}`,
+);
+const languages = (resume.languages ?? []).map((l) => `${l.language}${l.fluency ? ` (${l.fluency})` : ''}`);
+
+const projectEntry = (p: VisibleProject) => ({
+  dates: formatRange(p.startDate, p.endDate) || (p.url ? hostOf(p.url) : ''),
+  title: p.name,
+  org: p.description,
+  url: p.url,
+  badge: p.inProgress ? 'In progress' : undefined,
+  bullets: [...(p.highlights ?? []), ...(p.keywords?.length ? [`Stack: ${p.keywords.join(', ')}`] : [])],
+});
+---
+
+<article class:list={['resume', `resume--${variant}`]}>
+  <header>
+    <h1>{basics.name}</h1>
+    {identity.length > 0 && <p class="contact">{identity.join(' • ')}</p>}
+    {
+      reach.length > 0 && (
+        <p class="contact">
+          {basics.email && <a href={`mailto:${basics.email}`}>{basics.email}</a>}
+          {basics.email && basics.phone && ' • '}
+          {basics.phone}
+        </p>
+      )
+    }
+    {
+      links.length > 0 && (
+        <p class="contact">
+          {links.map((l, i) => (
+            <>
+              {i > 0 && ' • '}
+              <a href={l.href}>{l.text}</a>
+            </>
+          ))}
+        </p>
+      )
+    }
+    {availability.length > 0 && <p class="contact">{availability.join(' • ')}</p>}
+  </header>
+
+  {
+    basics.summary && (
+      <section>
+        <h2>Summary</h2>
+        <p class="summary">{basics.summary}</p>
+      </section>
+    )
+  }
+
+  {
+    resume.work?.length ? (
+      <section>
+        <h2>Experience</h2>
+        {resume.work.map((w) => (
+          <Entry
+            dates={formatRange(w.startDate, w.endDate)}
+            title={w.position}
+            org={[w.name, w.location].filter(Boolean).join(', ')}
+            note={w.summary}
+            bullets={w.highlights}
+          />
+        ))}
+      </section>
+    ) : null
+  }
+
+  {
+    portfolio.length > 0 && (
+      <section>
+        <h2>Projects</h2>
+        {portfolio.map((p) => (
+          <Entry {...projectEntry(p)} />
+        ))}
+      </section>
+    )
+  }
+
+  {
+    (openSource.length > 0 || writing.length > 0) && (
+      <section>
+        <h2>Open Source</h2>
+        {openSource.map((p) => (
+          <Entry {...projectEntry(p)} />
+        ))}
+        {writing.length > 0 && (
+          <>
+            <h3>Writing</h3>
+            {writing.map((w) => (
+              <Entry dates={formatRange(undefined, w.releaseDate)} title={w.name} org={w.publisher} url={w.url} plain />
+            ))}
+          </>
+        )}
+      </section>
+    )
+  }
+
+  {
+    resume.education?.length ? (
+      <section>
+        <h2>Education</h2>
+        {resume.education.map((e) => (
+          <Entry
+            dates={formatRange(e.startDate, e.endDate)}
+            title={e.institution}
+            org={[e.studyType, e.area].filter(Boolean).join(', ')}
+          />
+        ))}
+      </section>
+    ) : null
+  }
+
+  {
+    (skills.length > 0 || certificates.length > 0 || languages.length > 0) && (
+      <section>
+        <h2>Skills</h2>
+        {skills.map((s) => (
+          <div class="row">
+            <div class="label">{s.name}</div>
+            <div>{s.keywords!.join(', ')}</div>
+          </div>
+        ))}
+        {certificates.length > 0 && (
+          <div class="row">
+            <div class="label">Certifications</div>
+            <div>{certificates.join('; ')}</div>
+          </div>
+        )}
+        {languages.length > 0 && (
+          <div class="row">
+            <div class="label">Languages</div>
+            <div>{languages.join('; ')}</div>
+          </div>
+        )}
+      </section>
+    )
+  }
+</article>
+
+<style>
+  h1 {
+    margin: 0;
+    font-size: var(--step-3);
+    font-weight: 700;
+    font-variant: small-caps;
+    letter-spacing: 0.01em;
+    line-height: 1.15;
+  }
+  .contact {
+    margin: var(--space-1) 0 0;
+    font-size: var(--step--1);
+    overflow-wrap: anywhere;
+  }
+  section {
+    margin-top: var(--space-3);
+    border-top: 1px solid var(--rule);
+    padding-top: var(--space-1);
+  }
+  h2 {
+    margin: 0 0 var(--space-2);
+    font-size: var(--step-1);
+    font-weight: 700;
+    font-variant: small-caps;
+  }
+  h3 {
+    margin: var(--space-3) 0 var(--space-2);
+    font-size: var(--step-0);
+    font-weight: 600;
+    font-style: italic;
+  }
+  .summary {
+    margin: 0;
+  }
+  .row {
+    display: grid;
+    grid-template-columns: var(--date-col) 1fr;
+    gap: 0 var(--space-3);
+    margin-bottom: var(--space-2);
+    break-inside: avoid;
+  }
+  .label {
+    font-size: var(--step--1);
+    color: var(--muted);
+    padding-top: 0.12em;
+  }
+  @media (max-width: 560px) {
+    .row {
+      grid-template-columns: 1fr;
+    }
+    .label {
+      padding-top: 0;
+    }
+  }
+</style>

@@ -1,0 +1,25 @@
+---
+import SEOHead from '../components/SEOHead.astro';
+import { SITE } from '../config/site';
+import '../styles/global.css';
+import '../styles/print.css';
+
+interface Props {
+  title?: string;
+  description?: string;
+  jsonLd?: object;
+  noindex?: boolean;
+}
+---
+
+<!doctype html>
+<html lang={SITE.locale}>
+  <head>
+    <SEOHead {...Astro.props} />
+  </head>
+  <body>
+    <main class="page">
+      <slot />
+    </main>
+  </body>
+</html>

@@ -1,0 +1,78 @@
+---
+interface Props {
+  dates?: string;
+  title: string;
+  org?: string;
+  url?: string;
+  badge?: string;
+  note?: string;
+  bullets?: string[];
+  plain?: boolean;
+}
+
+const { dates = '', title, org, url, badge, note, bullets = [], plain = false } = Astro.props;
+const items = bullets.filter(Boolean);
+---
+
+<div class="entry">
+  <div class="dates">{dates}</div>
+  <div class="body">
+    <p class="head">
+      <span class:list={{ strong: !plain }}>{url ? <a href={url}>{title}</a> : title}</span>{org ? `, ${org}` : ''}
+      {badge && <span class="badge">{badge}</span>}
+    </p>
+    {note && <p class="note">{note}</p>}
+    {items.length > 0 && <ul>{items.map((b) => <li>{b}</li>)}</ul>}
+  </div>
+</div>
+
+<style>
+  .entry {
+    display: grid;
+    grid-template-columns: var(--date-col) 1fr;
+    gap: 0 var(--space-3);
+    margin-bottom: var(--space-3);
+    break-inside: avoid;
+  }
+  .dates {
+    font-size: var(--step--1);
+    color: var(--muted);
+    padding-top: 0.12em;
+  }
+  .head,
+  .note {
+    margin: 0;
+  }
+  .strong {
+    font-weight: 700;
+  }
+  .note {
+    color: var(--muted);
+    font-style: italic;
+  }
+  .badge {
+    display: inline-block;
+    margin-left: var(--space-2);
+    padding: 0 0.35em;
+    border: 1px solid var(--muted);
+    border-radius: 2px;
+    font: var(--step--1) / 1.4 system-ui, sans-serif;
+    color: var(--muted);
+    white-space: nowrap;
+  }
+  ul {
+    margin: var(--space-1) 0 0;
+    padding-left: 1.1rem;
+  }
+  li {
+    margin: 0;
+  }
+  @media (max-width: 560px) {
+    .entry {
+      grid-template-columns: 1fr;
+    }
+    .dates {
+      padding-top: 0;
+    }
+  }
+</style>

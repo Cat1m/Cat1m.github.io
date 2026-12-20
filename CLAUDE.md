@@ -4,48 +4,46 @@ This file provides guidance to Claude Code (claude.ai/code) when working with co
 
 ## Project Overview
 
-Flutter Web portfolio site for Le Minh Chien, deployed to GitHub Pages (Cat1m.github.io).
+Static CV/portfolio site for Le Minh Chien, built with Astro 7 and deployed to GitHub Pages (`cat1m.github.io`). It replaced a Flutter Web site; the old code is kept in git under the tag `flutter-v1`.
 
 ## Common Commands
 
 ```bash
-flutter pub get                              # Install dependencies
-flutter analyze                              # Run linter
-flutter run -d chrome                        # Run dev server in Chrome
-flutter build web --release --base-href /    # Production build
-dart run build_runner build --delete-conflicting-outputs  # Regenerate code (Freezed models, DI config)
+npm install            # Install dependencies
+npm run dev            # Dev server
+npm run build          # Production build into dist/
+npm run preview        # Serve dist/
+npm test               # Vitest (builds dist/ first via tests/global-setup.ts)
+npm run check          # astro check (types)
+npm run cv:pdf         # Build, print /cv to dist-pdf/Le_Minh_Chien_Flutter_CV.pdf, fail if > 2 pages or mobile overflow
 ```
 
 ## Architecture
 
-**BLoC/Cubit + Clean Architecture** with GetIt dependency injection (via `injectable`).
+One data file drives every output.
 
-- `lib/core/di/` — DI setup with GetIt + injectable. `injection.config.dart` is auto-generated.
-- `lib/core/ui/theme/` — Material3 theming (light/dark) with custom `AppColors`, `AppDimens`, `AppTextStyles`.
-- `lib/core/ui/extensions/context_extension.dart` — BuildContext helpers for colors, text styles, layout queries.
-- `lib/features/` — Feature modules, each with models, repositories, and UI (cubits + widgets).
+- `src/data/resume.json` is the only source of content. It follows the JSON Resume schema; projects carry the extension keys `x-status` (`planned` | `building` | `shipped`) and `x-group` (`portfolio` | `open-source`).
+- `src/lib/resume/load.ts` `loadResume()` validates against the schema, rejects leftover placeholders such as `[X]`, `[N]`, `[x.x]` (the build fails), then filters projects: `planned` is hidden, `building` shows "In progress" with no URL, `shipped` is shown in full. Every page and endpoint reads through it, so hidden data never leaks.
+- `src/components/ResumeDocument.astro` renders the CV (Stanford-style, one column, date column on the left). `/` and `/cv` use it.
+- Machine-readable outputs: `/resume.json`, `/cv.md`, `/llms.txt`, `/robots.txt`, JSON-LD on `/`, sitemap.
+- Styling is plain CSS: `src/styles/tokens.css`, `global.css`, `print.css` plus scoped `<style>` in components. No Tailwind, no client-side JS.
+- Font: Source Serif 4 via the Astro Fonts API (subsets `latin` and `vietnamese`; the name "Lê Minh Chiến" needs the Vietnamese subset).
 
-**Feature structure pattern:**
-```
-features/<feature>/
-├── models/          # Freezed data classes
-├── repositories/    # Data sources
-├── cubit/           # State management
-└── ui/              # Widgets and pages
-```
+## Content rules
 
-**Key features:** `about`, `projects`, `experience`, `skills`, `certificates`, `blogs`.
-
-**Portfolio page** (`features/portfolio/`) orchestrates all sections using `ScrollablePositionedList` for scroll-aware navigation with a fixed header that highlights the active section.
-
-## Code Generation
-
-Models use **Freezed** for immutability + `json_serializable`. DI uses **injectable**. After changing any `@freezed` model or `@injectable` service, run the build_runner command above. Generated files follow the `*.freezed.dart` and `*.g.dart` naming convention.
+- Content is English, matching the international CV. The company is written "Hung Duy Group" in English; in Vietnamese notes it is "Hùng Duy".
+- Only show what is real. Work that is not done stays `planned`; change it to `building` or `shipped` in `resume.json` when it is true.
+- No numbers or claims without a source. Do not add `[X]`-style placeholders; the build rejects them.
+- Never write "Expert" in titles or headlines.
 
 ## Deployment
 
-CI/CD via `.github/workflows/deploy.yml`: pushes to `main` trigger a Flutter web build deployed to the `gh-pages` branch. Uses Flutter 3.38.6.
+`.github/workflows/deploy.yml`: pushes to `main` run `npm ci`, `npm run check`, `npm test`, `npm run build`, then publish `dist/` to the `gh-pages` branch.
 
 ## Language
 
-Code comments and content are in Vietnamese.
+Site content is in English. Notes in `.agent_chien/` are in Vietnamese.
+<!-- cs:chien -->
+@.agent_chien/GOAL.md
+@.agent_chien/HANDOFF.md
+<!-- /cs:chien -->

@@ -1,0 +1,171 @@
+{
+  "basics": {
+    "name": "Le Minh Chien",
+    "label": "Senior Mobile Developer (Flutter)",
+    "email": "chien120697@gmail.com",
+    "phone": "(+84) 359 509 251",
+    "url": "https://cat1m.github.io",
+    "summary": "Senior Mobile Developer with 3+ years of Flutter and 7 years in IT. Sole architect of 5 production Flutter apps on the App Store and Google Play across healthcare, building management, hospitality, retail and distribution, including their .NET Core APIs. Writes English technical articles on Flutter architecture and works independently as a sole owner.",
+    "location": { "city": "Ho Chi Minh City", "countryCode": "VN" },
+    "profiles": [
+      { "network": "LinkedIn", "username": "cat1m", "url": "https://www.linkedin.com/in/cat1m/" },
+      { "network": "GitHub", "username": "Cat1m", "url": "https://github.com/Cat1m" },
+      { "network": "pub.dev", "username": "emv_qr_builder", "url": "https://pub.dev/packages/emv_qr_builder" },
+      { "network": "Medium", "username": "chien120697", "url": "https://medium.com/@chien120697" }
+    ],
+    "x-availability": "Open to remote | Timezone: UTC+7, flexible for 4+ hours overlap with EU or Australian business hours",
+    "x-alternateName": "Lê Minh Chiến"
+  },
+  "work": [
+    {
+      "name": "Hung Duy Group",
+      "position": "Senior Mobile Developer (Flutter Lead)",
+      "location": "Tay Ninh, Vietnam",
+      "startDate": "2023-09",
+      "summary": "Multi-industry group (manufacturing, healthcare, hospitality, distribution). Owned the mobile platform end to end.",
+      "highlights": [
+        "Delivered 5 production Flutter apps to the App Store and Google Play as sole mobile architect.",
+        "Hong Hung Hospital patient app: online appointment booking, viewing test and visit results, hospital news, and follow-up during visits.",
+        "BMS Hung Duy: shows live building-system data from the server APIs, and is used on site to install device firmware and switch devices on and off during setup.",
+        "Hospitality: lets members of the group's travel and sports services view their registered service packages and read news and announcements.",
+        "Tanione: retail sales app for tablets, covering customer orders, delivery, in-store selling, stock and stock-taking from the web APIs, notifications, restocking, and fault monitoring of vending machines.",
+        "Distribution Hung Duy: replaces low-cost tablets for field marketing staff, installed through MDM, with sales by assigned product category, order tracking, and check-in protected against fake GPS by a native module.",
+        "Standardized Clean Architecture, BLoC/Cubit, Freezed and Injectable in a shared core package used by the apps.",
+        "Built .NET Core Web API and SQL Server backends for several of the apps, owning the API contract on both sides.",
+        "Set up CI/CD with Codemagic and GitHub Actions plus dev/staging/prod flavors."
+      ]
+    },
+    {
+      "name": "Tanos JSC",
+      "position": "IT Operations & Systems Specialist",
+      "location": "Ho Chi Minh City, Vietnam",
+      "startDate": "2019-10",
+      "endDate": "2023-04",
+      "highlights": [
+        "Administered KiotViet ERP for warehouse, logistics and retail operations, building the inventory, order and pricing domain knowledge later applied to distribution apps."
+      ]
+    }
+  ],
+  "projects": [
+    {
+      "name": "FieldSales Offline",
+      "description": "offline-first distribution app",
+      "startDate": "2026-12",
+      "url": "https://github.com/Cat1m/fieldsales_offline",
+      "highlights": [
+        "Van-sales app that creates orders, check-ins and stock updates fully offline and syncs through PowerSync, with a documented conflict-resolution strategy and airplane-mode end-to-end tests in CI."
+      ],
+      "keywords": ["Flutter", "Riverpod 3", "Drift", "PowerSync", "Supabase", "Patrol", "GitHub Actions"],
+      "x-status": "planned",
+      "x-group": "portfolio"
+    },
+    {
+      "name": "VietQR Merchant POS",
+      "description": "point of sale with NAPAS 247 VietQR payments",
+      "url": "https://github.com/Cat1m/vietqr_pos",
+      "highlights": [
+        "POS that generates NAPAS 247 VietQR codes with my own emv_qr_builder package and confirms payments in real time through a .NET webhook receiver pushing to the app over WebSocket.",
+        "Hardened with certificate pinning, code obfuscation and secure storage, following the State Bank of Vietnam Open API direction (Circular 64/2024/TT-NHNN)."
+      ],
+      "keywords": ["Flutter", "emv_qr_builder", ".NET Core Web API", "SePay webhooks"],
+      "x-status": "planned",
+      "x-group": "portfolio"
+    },
+    {
+      "name": "CareMate AI",
+      "description": "healthcare assistant",
+      "url": "https://github.com/Cat1m/caremate_ai",
+      "highlights": [
+        "Assistant that answers questions and renders interactive forms such as appointment booking, using Gemini in the cloud and an on-device Gemma model when offline for privacy-sensitive data.",
+        "Gemini API protected with Firebase App Check; model, cost and latency trade-offs documented in architecture decision records."
+      ],
+      "keywords": ["Flutter", "Firebase AI Logic", "GenUI", "flutter_edge_ai", "Dart MCP server"],
+      "x-status": "planned",
+      "x-group": "portfolio"
+    },
+    {
+      "name": "FHIR Patient Companion",
+      "description": "patient app on HL7 FHIR R4",
+      "url": "https://github.com/Cat1m/fhir_patient_companion",
+      "highlights": [
+        "Patient app that reads and writes FHIR R4 Patient, Appointment and Observation resources and imports vitals from Health Connect and HealthKit, with an encrypted offline cache and audit log."
+      ],
+      "keywords": ["Flutter", "HL7 FHIR R4", "Health Connect", "HealthKit", "Drift"],
+      "x-status": "planned",
+      "x-group": "portfolio"
+    },
+    {
+      "name": "emv_qr_builder",
+      "description": "pure-Dart EMVCo / VietQR (NAPAS 247) QR builder",
+      "url": "https://pub.dev/packages/emv_qr_builder",
+      "highlights": ["Published on pub.dev with 100% test coverage."],
+      "keywords": ["Dart", "EMVCo", "VietQR"],
+      "x-status": "shipped",
+      "x-group": "open-source"
+    },
+    {
+      "name": "flutter_clean_arch_demo",
+      "description": "Flutter + Rust Clean Architecture boilerplate",
+      "url": "https://github.com/Cat1m/flutter_clean_arch_demo",
+      "highlights": [
+        "Flutter and Rust (flutter_rust_bridge) boilerplate with auth, PDF, theming, Dio/Retrofit, BLoC and Injectable."
+      ],
+      "keywords": ["Flutter", "Rust", "BLoC"],
+      "x-status": "shipped",
+      "x-group": "open-source"
+    }
+  ],
+  "publications": [
+    {
+      "name": "The Confession: Stop Using StatefulWidget for Everything",
+      "publisher": "Medium",
+      "releaseDate": "2025",
+      "url": "https://medium.com/@chien120697/my-confession-about-statefulwidget-and-the-mindset-that-changed-how-i-build-flutter-apps-f5b3dd1818d9"
+    },
+    {
+      "name": "5 State Management Patterns That Actually Scale (Not Just BLoC vs Riverpod)",
+      "publisher": "Medium",
+      "releaseDate": "2025-09-08",
+      "url": "https://medium.com/@chien120697/5-state-management-patterns-that-actually-scale-not-just-bloc-vs-riverpod-5806d364102c"
+    },
+    {
+      "name": "Flutter Slivers: Why Your ListView is Holding You Back (And How to Fix It)",
+      "publisher": "Medium",
+      "releaseDate": "2025-08-30",
+      "url": "https://medium.com/@chien120697/flutter-slivers-why-your-listview-is-holding-you-back-and-how-to-fix-it-08099298a862"
+    },
+    {
+      "name": "7 Flutter Patterns That Actually Save You from Pain (Not Just a Few Lines of Code)",
+      "publisher": "Medium",
+      "releaseDate": "2025-08-29",
+      "url": "https://medium.com/@chien120697/7-flutter-patterns-that-actually-save-you-from-pain-not-just-a-few-lines-of-code-8825effdd66b"
+    }
+  ],
+  "education": [
+    {
+      "institution": "Van Hien University",
+      "studyType": "Engineer's Degree",
+      "area": "Electronics & Communications Engineering",
+      "endDate": "2023"
+    }
+  ],
+  "certificates": [
+    { "name": "Flutter courses (4)", "issuer": "Udemy", "date": "2025-01" },
+    { "name": "Go, Linux Command Line", "issuer": "LinkedIn Learning", "date": "2025-04" }
+  ],
+  "skills": [
+    {
+      "name": "Mobile",
+      "keywords": ["Flutter", "Dart", "BLoC/Cubit", "Clean Architecture", "Freezed", "Injectable/GetIt", "Material 3", "Responsive/Adaptive UI", "Flutter Web/Desktop", "Native platform integration"]
+    },
+    { "name": "Data", "keywords": ["SQLite", "Firebase (Auth, Firestore, FCM, Crashlytics)", "Hive"] },
+    { "name": "Backend", "keywords": [".NET Core Web API", "SQL Server", "REST"] },
+    { "name": "Interop", "keywords": ["Rust via flutter_rust_bridge (FFI)"] },
+    { "name": "DevOps", "keywords": ["GitHub Actions", "Codemagic", "build flavors", "Git", "Docker (basic)", "Linux/Bash"] },
+    { "name": "Tools", "keywords": ["Figma", "Rive", "Claude Code"] }
+  ],
+  "languages": [
+    { "language": "Vietnamese", "fluency": "Native" },
+    { "language": "English", "fluency": "B1 (CEFR), working proficiency in technical reading and writing" }
+  ]
+}
