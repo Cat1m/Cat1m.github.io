@@ -1,25 +1,23 @@
 <!-- Ghi đè mỗi lần dừng, khoảng 40 dòng, không phải nhật ký. Đối chiếu git log trước khi tin file này. -->
 
-Ngày: 2026-12-20 · branch: astro-migration · commit: chưa commit (base ae324b3, tag flutter-v1)
+Ngày: 2026-12-21 · branch: main · commit: 0ecc2ee (site Astro đã deploy) + 1 commit cập nhật ghi chú
 
 ## Đã xong
 
-- Plan `docs/superpowers/plans/2026-12-20-astro-portfolio.md` làm đủ 13 task, trừ phần chờ user (bên dưới). Chưa commit gì (luật của user: chỉ commit khi được bảo).
-- `src/lib/resume/*` (schema, placeholder, lọc project, markdown, llms, JSON-LD) có test; `npm test` 52/52, `npm run check` sạch, `npm run build` ra 3 trang.
-- Trang `/` và `/cv` theo Stanford, font Source Serif 4 (latin + vietnamese), `/cv` in ra 2 trang A4 (`npm run cv:pdf`), không tràn ngang ở 375px.
-- Workflow `.github/workflows/deploy.yml` đã viết lại cho Astro (chưa chạy vì chưa push).
-- `resume.json` soạn từ CV 2027: 5 app Hùng Duy theo mô tả của user, 4 project mới đều `planned` (ẩn), 4 bài Medium.
+- Site Astro 7 đã lên https://cat1m.github.io (push 0ecc2ee, workflow "Deploy Astro Portfolio" và pages-build đều xanh). Đã kiểm bản live: `/`, `/cv/`, `/cv.md` (text/markdown), `/resume.json`, `/llms.txt`, `/robots.txt`, sitemap trả 200; `/nope` trả 404.
+- Code Flutter đã xóa khỏi main, còn nguyên ở tag `flutter-v1` (đã push tag). Branch local `astro-migration` đã xóa.
+- `npm test` 52/52, `npm run check` sạch; `/cv` in ra 2 trang A4 (`npm run cv:pdf`), không tràn ngang ở 375px.
+- `resume.json`: user đã duyệt; 5 app Hùng Duy, 4 project mới đều `planned` (ẩn), 4 bài Medium. Số điện thoại và email hiện công khai: user đồng ý.
 
 ## Đang dở
 
-- Code Flutter (`lib/`, `web/`, `assets/`, `test/`, `pubspec.*`, `analysis_options.yaml`, `.metadata`, `devtools_options.yaml`) CHƯA xóa: cần user đồng ý. Còn nguyên ở tag `flutter-v1`.
-- Chưa push, chưa merge, chưa đẩy tag.
-- Chưa chạy Lighthouse (cần cài công cụ), chưa kiểm content-type `.md` trên GitHub Pages thật.
+- Chưa chạy Lighthouse (cần cài công cụ); user muốn được hướng dẫn làm từng bước.
+- Còn mở trong `GOAL.md`: bullet MQTT/Cana và Claude Code/Cursor, link bài "Sealed Classes", ngày bài "The Confession".
 
 ## Bước tiếp
 
-- User duyệt `resume.json`; xóa Flutter; commit; push branch và mở PR; kiểm deploy trên GitHub Pages.
-- Điền `x-status` mỗi khi một project của lộ trình thực sự bắt đầu.
+- Chạy Lighthouse trên https://cat1m.github.io (Performance, SEO, Accessibility, Best Practices), sửa nếu dưới 95.
+- Khi một project của lộ trình thực sự bắt đầu: đổi `x-status` trong `src/data/resume.json` thành `building`, push lên `main`; xong và có repo + README + demo thì `shipped`.
 
 ## Đã thử mà không được
 
