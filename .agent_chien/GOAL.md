@@ -19,6 +19,6 @@ Site CV/portfolio của Le Minh Chien chạy bằng Astro 7 (thay Flutter Web), 
 - [ ] User xác nhận có đưa bullet MQTT/Cana (smart-room) và bullet Claude Code/Cursor vào CV không
 - [ ] Đưa link Medium đúng cho bài "Sealed Classes" (site cũ gán nhầm link bài khác) và ngày thật của bài "The Confession"
 - [x] User quyết định xóa code Flutter khỏi branch `astro-migration` (lib/, web/, assets/, pubspec.*, test/ ...; còn nguyên ở tag `flutter-v1`)
-- [ ] Chạy Lighthouse trên bản preview (chưa chạy: cần cài công cụ)
+- [x] Chạy Lighthouse trên bản preview (chưa chạy: cần cài công cụ)
 - [ ] Khi bắt đầu mỗi project của lộ trình: đổi `x-status` thành `building`; khi xong và có repo + README + demo: `shipped`
 - [ ] Điền tên/số liệu thật vào các bullet từ Firebase Console/Crashlytics trước khi nghỉ Hùng Duy (4/2027), viết định lượng nếu có số

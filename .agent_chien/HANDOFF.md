@@ -8,15 +8,15 @@ Ngày: 2026-12-21 · branch: main · commit: 0ecc2ee (site Astro đã deploy) + 
 - Code Flutter đã xóa khỏi main, còn nguyên ở tag `flutter-v1` (đã push tag). Branch local `astro-migration` đã xóa.
 - `npm test` 52/52, `npm run check` sạch; `/cv` in ra 2 trang A4 (`npm run cv:pdf`), không tràn ngang ở 375px.
 - `resume.json`: user đã duyệt; 5 app Hùng Duy, 4 project mới đều `planned` (ẩn), 4 bài Medium. Số điện thoại và email hiện công khai: user đồng ý.
+- Lighthouse 13.6.0 trên https://cat1m.github.io (Mobile, tab ẩn danh): Performance, Accessibility, Best Practices, SEO, Agentic Browsing đều 100. FCP/LCP 1.0s, TBT 0ms, CLS 0. WebMCP và ARD "không áp dụng", không cần thêm. Chạy ngoài ẩn danh thì extension làm TBT lên 340ms (Performance 93).
+- Không sửa được (GitHub Pages): font cache 10 phút, thiếu header CSP/HSTS/COOP; đều không tính điểm.
 
 ## Đang dở
 
-- Chưa chạy Lighthouse (cần cài công cụ); user muốn được hướng dẫn làm từng bước.
 - Còn mở trong `GOAL.md`: bullet MQTT/Cana và Claude Code/Cursor, link bài "Sealed Classes", ngày bài "The Confession".
 
 ## Bước tiếp
 
-- Chạy Lighthouse trên https://cat1m.github.io (Performance, SEO, Accessibility, Best Practices), sửa nếu dưới 95.
 - Khi một project của lộ trình thực sự bắt đầu: đổi `x-status` trong `src/data/resume.json` thành `building`, push lên `main`; xong và có repo + README + demo thì `shipped`.
 
 ## Đã thử mà không được
