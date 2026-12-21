@@ -9,6 +9,7 @@ Ngày: 2026-12-21 · branch: main · commit: 0ecc2ee (site Astro đã deploy) + 
 - `npm test` 52/52, `npm run check` sạch; `/cv` in ra 2 trang A4 (`npm run cv:pdf`), không tràn ngang ở 375px.
 - `resume.json`: user đã duyệt; 5 app Hùng Duy, 4 project mới đều `planned` (ẩn), 4 bài Medium. Số điện thoại và email hiện công khai: user đồng ý.
 - Lighthouse 13.6.0 trên https://cat1m.github.io (Mobile, tab ẩn danh): Performance, Accessibility, Best Practices, SEO, Agentic Browsing đều 100. FCP/LCP 1.0s, TBT 0ms, CLS 0. WebMCP và ARD "không áp dụng", không cần thêm. Chạy ngoài ẩn danh thì extension làm TBT lên 340ms (Performance 93).
+- Màn rộng (≥ 900px, chỉ `@media screen`): nền xám `--desk`, CV là "tờ giấy" trắng có viền, chữ vẫn rộng 760px; mobile và PDF không đổi. Test ở `tests/pages/layout.test.ts` (56/56). Chưa commit/push; sau deploy cần chạy lại Lighthouse ẩn danh. Plan ở `.agent_chien/plans/`.
 - Không sửa được (GitHub Pages): font cache 10 phút, thiếu header CSP/HSTS/COOP; đều không tính điểm.
 
 ## Đang dở
