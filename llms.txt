@@ -1,0 +1,11 @@
+# Le Minh Chien
+
+Also written: Lê Minh Chiến
+
+> Senior Mobile Developer with 3+ years of Flutter and 7 years in IT. Sole architect of 5 production Flutter apps on the App Store and Google Play across healthcare, building management, hospitality, retail and distribution, including their .NET Core APIs. Writes English technical articles on Flutter architecture and works independently as a sole owner.
+
+## CV
+
+- [CV in Markdown](https://cat1m.github.io/cv.md): full CV as plain text
+- [Resume JSON](https://cat1m.github.io/resume.json): same content in JSON Resume format
+- [Printable CV](https://cat1m.github.io/cv/): the HTML version that prints to PDF
